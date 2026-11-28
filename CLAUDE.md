@@ -58,6 +58,12 @@ docker compose exec web bin/rails db:prepare            # DBセットアップ
 - 本番DB（Neon）への接続文字列は秘密情報。Claude は受け取らず、⑥ のコマンドも実行しない
 - Git操作（ブランチ・コミット・push・PR）はユーザーが行う
 
+## 開発の進め方
+
+- Superpowers の流れで進める：brainstorm（要件）→ write-plan（計画）→ TDD で実装 → レビュー → 検証
+- rspec・rubocop・brakeman が通るまで完了としない
+- Git操作（ブランチ・コミット・push・PR・マージ）はユーザーが行う。Superpowers の worktree 作成・コミット・ブランチの仕上げは使わず、ユーザーが作ったブランチの上で作業する
+
 ## CI（`.github/workflows/ci.yml`）
 
 - `rubocop`ジョブ
