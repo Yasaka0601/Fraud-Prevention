@@ -8,3 +8,5 @@ bundle exec rails assets:precompile
 bundle exec rails assets:clean
 # DB マイグレーションを実行
 bundle exec rails db:migrate
+# サイトマップを作り直す（解説ページのURLを Google に知らせるため）
+bundle exec rails sitemap:refresh:no_ping

@@ -64,6 +64,21 @@
   padding-bottom: 0.25rem;
 }
 
+/* クイズ名（解説一覧の名前と対応させる） */
+.quiz-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1F2F54;
+  overflow-wrap: anywhere;
+  margin-bottom: 1rem;
+}
+
+/* 「問 1」の見出しのすぐ下に置くときは、間を詰める */
+.quiz-question-number + .quiz-title {
+  margin-top: -0.75rem;
+}
+
 .quiz-sentence {
   white-space: pre-wrap;
   word-break: break-word;

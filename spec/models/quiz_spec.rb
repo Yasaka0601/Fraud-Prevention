@@ -42,6 +42,18 @@ RSpec.describe Quiz, type: :model do
     it { is_expected.to have_many(:categories).through(:quiz_categories) }
   end
 
+  describe '.with_explanation' do
+    # 解説があるクイズだけを返すスコープ（解説ページ・サイトマップで使う）を担保する。
+    it '解説があるクイズだけを返す' do
+      with = Quiz.create!(name: 'あり', sentence: '問題', explanation: '解説')
+      nil_quiz = Quiz.create!(name: 'nil', sentence: '問題', explanation: nil)
+      blank_quiz = Quiz.create!(name: '空', sentence: '問題', explanation: '')
+
+      expect(Quiz.with_explanation).to include(with)
+      expect(Quiz.with_explanation).not_to include(nil_quiz, blank_quiz)
+    end
+  end
+
   describe '定数' do
     # 画像アップロードで許可する MIME type の定義を担保する。
     it 'ACCEPTED_CONTENT_TYPES が想定どおりであること' do

@@ -130,6 +130,16 @@
 }
 
 /* 問題文 */
+/* クイズ名（解説一覧の名前と対応させる） */
+.history-quiz-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #1F2F54;
+  overflow-wrap: anywhere;
+  margin-bottom: 0.5rem;
+}
+
 .history-sentence {
   font-size: 1rem;
   color: #374151;
@@ -576,7 +586,20 @@
 /* トップへ戻るボタンのラッパー */
 .share-action-wrapper {
   display: flex;
+  flex-wrap: wrap; /* ボタンが2つ並ぶと狭い画面ではみ出すため折り返す */
+  gap: 0.75rem 1rem; /* 折り返し時の行間は0.75remに抑える */
   justify-content: center;
+}
+
+/* ボタン群の上下余白はラッパー側で持つ（ボタン個別のmarginだと折り返し時に隙間が開くため） */
+.share-action-wrapper:has(.btn-next-quiz) {
+  margin-top: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.share-action-wrapper .btn-next-quiz {
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 /* ...既存の記述はそのまま... */

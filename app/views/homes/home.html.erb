@@ -101,6 +101,20 @@
             <div class="category-arrow">➜</div>
           <% end %>
         <% end %>
+
+        <!-- 解説一覧への入口（カテゴリーと同じカードの形で並べる） -->
+        <%= link_to explanations_path, class: "category-card" do %>
+          <div class="category-icon-wrapper">
+            <%= explanation_icon_svg %>
+          </div>
+          <h3 class="category-title">解説</h3>
+
+          <p class="category-desc">
+            クイズの答えと解説をまとめて読める。気になった問題をじっくり復習できる。
+          </p>
+
+          <div class="category-arrow">➜</div>
+        <% end %>
       </div>
     </div>
 

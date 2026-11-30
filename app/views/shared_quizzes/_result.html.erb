@@ -43,6 +43,9 @@
 
   <div class="share-action-wrapper">
     <%= link_to "他のクイズに挑戦", home_path, class: "btn-next-quiz" %>
+    <% if @quiz.explanation.present? %>
+      <%= link_to "この問題の解説ページ", explanation_path(@quiz), class: "btn-next-quiz" %>
+    <% end %>
   </div>
 
   <%= render "shared/ad_unit", slot: "1817912809" %>

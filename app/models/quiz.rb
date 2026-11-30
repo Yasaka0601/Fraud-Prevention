@@ -24,4 +24,8 @@ class Quiz < ApplicationRecord
 
   has_many :quiz_categories, dependent: :destroy
   has_many :categories, through: :quiz_categories
+
+  ##### スコープ #####
+  # 解説があるクイズ（解説が nil・空文字のものは除く）。解説ページや一覧で使う
+  scope :with_explanation, -> { where.not(explanation: [ nil, "" ]) }
 end

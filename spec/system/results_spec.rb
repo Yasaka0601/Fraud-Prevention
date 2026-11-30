@@ -77,6 +77,9 @@ RSpec.describe "Results", type: :system do
       expect(page).to have_content('1 / 2 問')
       expect(page).to have_css('.result-point-badge', text: '10')
       expect(page).to have_content('成績機能の問題1')
+      # 解説一覧と対応が取れるよう、クイズ名も表示される。
+      expect(page).to have_css('.history-quiz-name', text: '成績問題1')
+      expect(page).to have_css('.history-quiz-name', text: '成績問題2')
       expect(page).to have_content('問題1の正解')
       expect(page).to have_content('成績機能の問題2')
       expect(page).to have_content('問題2の不正解')

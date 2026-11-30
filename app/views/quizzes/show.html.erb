@@ -23,6 +23,8 @@
   <!------ クイズカード ------->
   <div class="quiz-card">
     <h2 class="quiz-question-number">問 <%= @index %></h2>
+    <%# 解説一覧と対応が取れるよう、クイズ名を出す %>
+    <p class="quiz-title"><%= @quiz.name %></p>
 
     <p class="quiz-sentence"><%= @quiz.sentence %></p>
 
@@ -38,4 +40,7 @@
     </div>
   </div>
 
+  <%# 広告はページのいちばん下（「回答する」「次の問題へ」ボタンから離して押し間違いを防ぐ） %>
+  <%# AdSense の広告ユニット「クイズ画面下」 %>
+  <%= render "shared/ad_unit", slot: "7688924224" %>
 </div>
