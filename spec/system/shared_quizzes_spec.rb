@@ -17,6 +17,7 @@ RSpec.describe "SharedQuizzes", type: :system do
       visit share_quiz_path(quiz)
 
       expect(page).to have_content(quiz.sentence)
+      expect(page).to have_css('.quiz-title', text: quiz.name)
 
       choose correct_choice.text
       click_button '回答する'
@@ -24,6 +25,19 @@ RSpec.describe "SharedQuizzes", type: :system do
       expect(page).to have_content('見事！正解')
       expect(page).to have_content(quiz.explanation)
       expect(page).to have_link('他のクイズに挑戦', href: home_path)
+      expect(page).to have_link('この問題の解説ページ', href: explanation_path(quiz))
+    end
+
+    it '解説が空のクイズでは解説ページへのリンクを出さないこと' do
+      empty_quiz = Quiz.create!(name: '解説なし', sentence: '解説なし問題', explanation: '', give_point: 10)
+      Choice.create!(quiz: empty_quiz, text: '選択肢A', is_correct: true)
+
+      visit share_quiz_path(empty_quiz)
+      choose '選択肢A'
+      click_button '回答する'
+
+      expect(page).to have_content('見事！正解')
+      expect(page).to have_no_link('この問題の解説ページ')
     end
 
     it '不正解を選ぶと不正解の判定が表示されること' do

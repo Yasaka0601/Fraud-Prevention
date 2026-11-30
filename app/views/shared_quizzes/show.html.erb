@@ -10,6 +10,9 @@
   <!------ クイズカード ------->
   <div class="quiz-card">
 
+    <%# 解説一覧と対応が取れるよう、クイズ名を出す %>
+    <h1 class="quiz-title"><%= @quiz.name %></h1>
+
     <p class="quiz-sentence"><%= @quiz.sentence %></p>
 
     <% if @quiz.image.attached? %>

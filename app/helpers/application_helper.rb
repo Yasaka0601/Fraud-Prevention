@@ -27,7 +27,8 @@ module ApplicationHelper
       "/home",
       "/categories",
       "/courses",
-      "/quizzes"
+      "/quizzes",
+      "/explanations"
     ],
     rooms: [
       "/home_rooms",

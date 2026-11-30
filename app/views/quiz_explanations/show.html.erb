@@ -1,0 +1,59 @@
+<%# メタタグはここで設定（レイアウトの head はビューの後に描画されるので反映される） %>
+<% assign_meta_tags(title: "【解説】#{@quiz.name}", description: @quiz.explanation.truncate(120)) %>
+
+<div class="quiz-container explanation-container">
+  <div class="quiz-card">
+
+    <!------ タイトルとカテゴリ ------->
+    <h1 class="explanation-heading"><%= @quiz.name %></h1>
+    <% if @quiz.categories.any? %>
+      <ul class="explanation-categories">
+        <% @quiz.categories.each do |category| %>
+          <li class="explanation-category"><%= category.name %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <!------ 問題文と画像 ------->
+    <p class="quiz-sentence"><%= @quiz.sentence %></p>
+
+    <% if @quiz.image.attached? %>
+      <div class="quiz-image-container">
+        <%= image_tag @quiz.image, class: "quiz-image" %>
+      </div>
+    <% end %>
+
+    <!------ 選択肢（正解には印を付ける） ------->
+    <ul class="explanation-choices">
+      <% @quiz.choices.each do |choice| %>
+        <li class="explanation-choice <%= 'explanation-choice--correct' if choice.is_correct %>">
+          <% if choice.is_correct %>
+            <span class="explanation-badge">正解</span>
+          <% end %>
+          <span class="explanation-choice__text"><%= choice.text %></span>
+        </li>
+      <% end %>
+    </ul>
+
+    <!------ 解説 ------->
+    <div class="explanation-box">
+      <span class="explanation-title">【解説】</span>
+      <p class="quiz-explanation"><%= auto_link(@quiz.explanation, html: { target: "_blank", rel: "noopener noreferrer nofollow" }) %></p>
+
+      <%= render "quizzes/affiliate", quiz: @quiz %>
+    </div>
+
+    <!------ このクイズに挑戦 ------->
+    <div class="explanation-actions">
+      <%= link_to "このクイズに挑戦する", share_quiz_path(@quiz), class: "btn-next-quiz" %>
+    </div>
+  </div>
+
+  <div class="courses-footer">
+    <%= link_to "解説一覧へ戻る", explanations_path, class: "back-link" %>
+  </div>
+
+  <%# 広告はページのいちばん下（解説を読む邪魔にならず、ボタンの押し間違いも起きにくい） %>
+  <%# AdSense の広告ユニット「解説ページ下」 %>
+  <%= render "shared/ad_unit", slot: "5257047050" %>
+</div>

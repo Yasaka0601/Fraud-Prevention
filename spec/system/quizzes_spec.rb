@@ -60,6 +60,8 @@ RSpec.describe "Quizzes", type: :system do
       # 何問目かと問題文が固定順で表示されることを確認する。
       expect(page).to have_content("第 #{i + 1} 問")
       expect(page).to have_content("テスト問題 #{i + 1}")
+      # 解説一覧と対応が取れるよう、クイズ名も表示される。
+      expect(page).to have_css('.quiz-title', text: "Quiz #{i + 1}")
 
       # 1問分回答する（回答内容は answer_choice_texts で調整可能）。
       choose choice_text

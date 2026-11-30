@@ -1,0 +1,44 @@
+<%# メタタグはここで設定（レイアウトの head はビューの後に描画されるので反映される） %>
+<% assign_meta_tags(title: "詐欺クイズの解説一覧", description: "特殊詐欺・ネット詐欺のクイズの答えと解説をカテゴリ別にまとめています。") %>
+
+<div class="quiz-container explanation-container">
+  <div class="quiz-card">
+    <h1 class="explanation-heading">詐欺クイズの解説一覧</h1>
+
+    <!------ カテゴリの切り替え（普通のリンクなので Google もたどれる） ------->
+    <nav class="explanation-filter" aria-label="カテゴリで絞り込む">
+      <%= link_to "全問", explanations_path, class: "explanation-filter__button",
+                  aria: { current: ("page" if @category.nil?) } %>
+      <% @categories.each do |category| %>
+        <%= link_to category.name, explanations_path(category_id: category.id), class: "explanation-filter__button",
+                    aria: { current: ("page" if category == @category) } %>
+      <% end %>
+    </nav>
+
+    <!------ 件数 ------->
+    <p class="explanation-count">
+      全<%= @quizzes.total_count %>問中
+      <% if @quizzes.total_count.positive? %>
+        <%= @quizzes.offset_value + 1 %>〜<%= @quizzes.offset_value + @quizzes.size %>問目
+      <% end %>
+    </p>
+
+    <!------ クイズ一覧 ------->
+    <ul class="explanation-index-list">
+      <% @quizzes.each do |quiz| %>
+        <li><%= link_to quiz.name, explanation_path(quiz), class: "explanation-index-link" %></li>
+      <% end %>
+    </ul>
+
+    <div class="app-pagination">
+      <%= paginate @quizzes %>
+    </div>
+  </div>
+
+  <%# 戻るボタン（コース一覧と同じ形） %>
+  <div class="courses-footer">
+    <%= link_to home_path, class: "back-link" do %>
+      <span>&larr; 戻る</span>
+    <% end %>
+  </div>
+</div>
